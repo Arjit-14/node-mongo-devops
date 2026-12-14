@@ -1,0 +1,31 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: node-mongo-db
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+  web:
+    build: .
+    image: arjit2547113/node-mongo-app:v1
+    container_name: node-mongo-web
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/devops_notes
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
