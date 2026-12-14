@@ -34,6 +34,14 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.get('/api/version', (req, res) => {
+  res.json({
+    app: 'node-mongo-devops-app',
+    version: '1.1.0',
+    feature: 'Added via feature branch & Pull Request',
+  });
+});
+
 app.get('/api/notes', async (req, res) => {
   try {
     const notes = await Note.find().sort({ createdAt: -1 });
