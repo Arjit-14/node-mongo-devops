@@ -1,0 +1,14 @@
+{
+  "name": "node-mongo-devops-app",
+  "version": "1.0.0",
+  "description": "Simple Node.js + MongoDB Web Application for DevOps Exam Q3",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -c server.js && echo Build successful!"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
